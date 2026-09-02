@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Muhammad Ahmad — Software Engineer & Web & Mobile Applications Developer —
+      Portfolio
+    </title>
+    <link rel="icon" href="/frames/ezgif-frame-001.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lenis for ultra-smooth momentum scrolling -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  </head>
+  <body>
+    <!-- Fixed Background Canvas for Image Sequence Scroll -->
+    <canvas id="sequence-canvas"></canvas>
+    <div class="canvas-overlay"></div>
+
+    <!-- Minimalist Loading Overlay -->
+    <div id="loader" class="loader">
+      <div class="loader-content">
+        <div class="loader-bar-bg">
+          <div id="loader-progress" class="loader-bar-fill"></div>
+        </div>
+        <div id="loader-text" class="loader-text">0%</div>
+      </div>
+    </div>
+
+    <!-- Fixed Navigation Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="#hero" class="logo-link">
+            <span class="logo-title">— Muhammad Ahmad —</span>
+            <span class="logo-sub">Software Engineer & Web Developer</span>
+          </a>
+        </div>
+        <nav class="nav-menu">
+          <button class="nav-close-btn" aria-label="Close Navigation">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About me</a>
+          <a href="#what-i-do" class="nav-link">What I Do</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#resume" class="nav-link">My Resume</a>
+          <a href="#contact" class="nav-link">Contact Me</a>
+        </nav>
+        <button class="mobile-toggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Sections Layer -->
+    <main class="content-layer">
+      <!-- Hero Section -->
+      <section id="hero" class="section hero-section">
+        <div class="container hero-content">
+          <div class="hero-left">
+            <span class="sub-heading">I am Muhammad Ahmad</span>
+            <h1 class="main-heading">
+              Software Engineer & Web Developer<span class="cursor">|</span>
+            </h1>
+
+            <div class="location-grid">
+              <div class="location-item">
+                <h3 class="location-title">Islamabad</h3>
+                <p class="location-desc">Islamabad, Pakistan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Scroll Down Mouse Indicator -->
+        <div class="scroll-indicator">
+          <div class="mouse-icon">
+            <div class="wheel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section id="about" class="section about-section">
+        <div class="container about-content">
+          <h2 class="section-title">About Me</h2>
+          <div class="red-line"></div>
+
+          <p class="about-description">
+            I am a website designer and software engineer from Pakistan, with a
+            strong focus in UI/UX design and modern application development. I
+            love to get new experiences and always learn from my surroundings.
+            I've built scalable web and mobile applications with high attention
+            to performance, clean architecture, and seamless user experiences.
+            Looking forward to exciting opportunities and challenges.
+          </p>
+
+          <!-- Skills Circular Progress -->
+          <div class="skills-grid">
+            <!-- HTML5 -->
+            <div class="skill-item">
+              <div class="circle-progress">
+                <svg class="progress-ring" width="130" height="130">
+                  <circle
+                    class="progress-ring-bg"
+                    stroke="rgba(255,255,255,0.08)"
+                    stroke-width="3"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                  <circle
+                    class="progress-ring-circle"
+                    stroke="#ff2a2a"
+                    stroke-width="3"
+                    stroke-dasharray="364.42"
+                    stroke-dashoffset="36.44"
+                    stroke-linecap="round"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                </svg>
+                <div class="percent-value">90%</div>
+              </div>
+              <span class="skill-label">HTML5</span>
+            </div>
+
+            <!-- CSS3 -->
+            <div class="skill-item">
+              <div class="circle-progress">
+                <svg class="progress-ring" width="130" height="130">
+                  <circle
+                    class="progress-ring-bg"
+                    stroke="rgba(255,255,255,0.08)"
+                    stroke-width="3"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                  <circle
+                    class="progress-ring-circle"
+                    stroke="#ff2a2a"
+                    stroke-width="3"
+                    stroke-dasharray="364.42"
+                    stroke-dashoffset="72.88"
+                    stroke-linecap="round"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                </svg>
+                <div class="percent-value">80%</div>
+              </div>
+              <span class="skill-label">CSS3</span>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="skill-item">
+              <div class="circle-progress">
+                <svg class="progress-ring" width="130" height="130">
+                  <circle
+                    class="progress-ring-bg"
+                    stroke="rgba(255,255,255,0.08)"
+                    stroke-width="3"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                  <circle
+                    class="progress-ring-circle"
+                    stroke="#ff2a2a"
+                    stroke-width="3"
+                    stroke-dasharray="364.42"
+                    stroke-dashoffset="18.22"
+                    stroke-linecap="round"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                </svg>
+                <div class="percent-value">95%</div>
+              </div>
+              <span class="skill-label">JavaScript</span>
+            </div>
+
+            <!-- REACT -->
+            <div class="skill-item">
+              <div class="circle-progress">
+                <svg class="progress-ring" width="130" height="130">
+                  <circle
+                    class="progress-ring-bg"
+                    stroke="rgba(255,255,255,0.08)"
+                    stroke-width="3"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                  <circle
+                    class="progress-ring-circle"
+                    stroke="#ff2a2a"
+                    stroke-width="3"
+                    stroke-dasharray="364.42"
+                    stroke-dashoffset="87.46"
+                    stroke-linecap="round"
+                    fill="transparent"
+                    r="58"
+                    cx="65"
+                    cy="65"
+                  />
+                </svg>
+                <div class="percent-value">76%</div>
+              </div>
+              <span class="skill-label">REACT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I Do Section -->
+      <section id="what-i-do" class="section services-section">
+        <div class="container services-content">
+          <h2 class="section-title">What I Do</h2>
+          <div class="red-line"></div>
+          <p class="section-subtitle">
+            Delivering high-quality, modern digital solutions tailored to solve
+            complex problems and elevate user experiences.
+          </p>
+
+          <div class="services-grid">
+            <!-- Service 1: Web Development -->
+            <div class="service-card">
+              <div class="service-icon-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="service-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="service-title">Web Application Development</h3>
+              <p class="service-desc">
+                Building performant, responsive, and secure web applications
+                using React, HTML5, CSS3, Tailwind CSS, and clean component
+                architectures.
+              </p>
+              <ul class="service-tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Tailwind CSS</li>
+                <li>JavaScript</li>
+                <li>REACT</li>
+              </ul>
+            </div>
+
+            <!-- Service 2: UI/UX & Frontend Engineering -->
+            <div class="service-card">
+              <div class="service-icon-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="service-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <h3 class="service-title">UI/UX & Frontend Engineering</h3>
+              <p class="service-desc">
+                Creating intuitive, accessible, and visually stunning digital
+                products with micro-interactions, smooth canvas animations, and
+                design system fidelity.
+              </p>
+              <ul class="service-tags">
+                <li>Figma</li>
+                <li>Design Systems</li>
+                <li>Animations</li>
+              </ul>
+            </div>
+
+            <!-- Service 3: Mobile Apps -->
+            <div class="service-card">
+              <div class="service-icon-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="service-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="service-title">Mobile App Development</h3>
+              <p class="service-desc">
+                Designing and crafting cross-platform mobile apps with Flutter,
+                Firebase, and responsive mobile interfaces.
+              </p>
+              <ul class="service-tags">
+                <li>Flutter</li>
+                <li>Firebase</li>
+                <li>Mobile UI</li>
+              </ul>
+            </div>
+
+            <!-- Service 4: Backend & APIs -->
+            <div class="service-card">
+              <div class="service-icon-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="service-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3 class="service-title">Backend & API Architecture</h3>
+              <p class="service-desc">
+                Developing robust server-side APIs, RESTful services, database
+                schemas, authentication workflows, and seamless integrations.
+              </p>
+              <ul class="service-tags">
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>REST APIs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section projects-section">
+        <div class="container projects-content">
+          <h2 class="section-title">Projects</h2>
+          <div class="red-line"></div>
+          <p class="section-subtitle">
+            A showcase of my recent web applications, mobile apps, e-commerce
+            stores, and digital platforms.
+          </p>
+
+          <div class="services-grid">
+            <!-- Project 1 -->
+            <div class="service-card">
+              <h3 class="service-title">SH Real Estate</h3>
+              <p class="service-desc">
+                Responsive Real Estate website built using HTML5, CSS3,
+                JavaScript and REACT with Google Maps embedment and a Contact
+                Form leading directly to their Official WhatsApp Number.
+              </p>
+              <ul class="service-tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>REACT</li>
+                <li>JavaScript</li>
+                <li>Google Maps</li>
+                <li>WhatsApp Integration</li>
+              </ul>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="service-card">
+              <h3 class="service-title">Aftab Associates</h3>
+              <p class="service-desc">
+                REACT-based architectural business website designed for
+                professional portfolios and client engagement with Google Maps
+                embedment and a Contact Form leading directly to their Official
+                WhatsApp Number.
+              </p>
+              <ul class="service-tags">
+                <li>REACT</li>
+                <li>UI/UX</li>
+                <li>JavaScript</li>
+                <li>Google Maps</li>
+                <li>WhatsApp Integration</li>
+                <li>Form as an E-mail</li>
+              </ul>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="service-card">
+              <h3 class="service-title">Kehinde Moses Ige</h3>
+              <p class="service-desc">
+                Academic portfolio website highlighting scholarly works,
+                achievements, and professional profile.
+              </p>
+              <ul class="service-tags">
+                <li>REACT</li>
+                <li>JavaScript</li>
+                <li>Portfolio</li>
+                <li>Web Design</li>
+                <li>Academic</li>
+              </ul>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="service-card">
+              <h3 class="service-title">ORA Dental</h3>
+              <p class="service-desc">
+                Complete website & Flutter mobile app featuring Firebase
+                backend, Google Maps integration, and appointment booking with
+                Google Maps embedment and a Contact Form leading directly to the
+                clinic's WhatsApp.
+              </p>
+              <ul class="service-tags">
+                <li>REACT</li>
+                <li>JavaScript</li>
+                <li>Google Maps</li>
+                <li>WhatsApp Integration</li>
+                <li>Booking System</li>
+                <li>Flutter</li>
+                <li>Firebase</li>
+              </ul>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="service-card">
+              <h3 class="service-title">Toothpedia</h3>
+              <p class="service-desc">
+                JavaScript and REACT based Dental Clinic Website with Google
+                Maps embedment and a Contact Form leading directly to the
+                clinic's WhatsApp.
+              </p>
+              <ul class="service-tags">
+                <li>REACT</li>
+                <li>JavaScript</li>
+                <li>Google Maps</li>
+                <li>WhatsApp Integration</li>
+                <li>Booking System</li>
+              </ul>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="service-card">
+              <h3 class="service-title">Shopify Stores</h3>
+              <p class="service-desc">
+                Custom e-commerce solutions built for brands including
+                Fitna-tural, BMSK, Renee Riviera, and Helmet Hair.
+              </p>
+              <ul class="service-tags">
+                <li>Shopify</li>
+                <li>E-commerce</li>
+                <li>Theme Customization</li>
+              </ul>
+            </div>
+
+            <!-- Project 7 -->
+            <div class="service-card">
+              <h3 class="service-title">ApkaDasterkhawan</h3>
+              <p class="service-desc">
+                Donation website platform built to facilitate charitable
+                contributions and community support initiatives.
+              </p>
+              <ul class="service-tags">
+                <li>Donation Platform</li>
+                <li>Web Dev</li>
+                <li>Community</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Resume Section -->
+      <section id="resume" class="section resume-section">
+        <div class="container resume-content">
+          <h2 class="section-title">My Resume</h2>
+          <div class="red-line"></div>
+          <p class="section-subtitle">
+            A comprehensive summary of my professional experience, education,
+            and technical qualifications.
+          </p>
+
+          <!-- Download Resume Button (Downloads original PDF) -->
+          <div class="resume-download-box">
+            <a
+              href="Muhammad_Ahmad_Resume.pdf"
+              download="Muhammad_Ahmad_Resume.pdf"
+              class="btn-download-resume"
+              title="Download Muhammad Ahmad Original Resume (PDF)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="btn-download-icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Original Resume (PDF)</span>
+            </a>
+          </div>
+
+          <div class="resume-grid">
+            <!-- Experience Block -->
+            <div class="resume-block">
+              <div class="block-header">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="block-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <h3 class="resume-category">Experience</h3>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-period">2023 — Present</span>
+                <h4 class="timeline-title">
+                  Freelance Website & Mobile App Developer
+                </h4>
+                <span class="timeline-company">Freelance / Full-Stack</span>
+                <p class="timeline-desc">
+                  Delivered 10+ client projects including websites, Shopify
+                  stores, and Flutter apps. Focused on responsive UI,
+                  performance, and client satisfaction.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-period">Jun 2024 — Sep 2024</span>
+                <h4 class="timeline-title">Shopify Intern</h4>
+                <span class="timeline-company"
+                  >Noor Ahmed E-commerce Solutions</span
+                >
+                <p class="timeline-desc">
+                  Store setup, theme customization, and performance optimization
+                  for e-commerce platforms.
+                </p>
+              </div>
+            </div>
+
+            <!-- Education Block -->
+            <div class="resume-block">
+              <div class="block-header">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="block-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                <h3 class="resume-category">Education</h3>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-period">2021 — 2026</span>
+                <h4 class="timeline-title">
+                  Bachelor of Science in Software Engineering
+                </h4>
+                <span class="timeline-company"
+                  >Sir Syed CASE Institute of Technology / Islamabad,
+                  Pakistan</span
+                >
+                <p class="timeline-desc">
+                  Core competencies in Algorithms, Data Structures, Web
+                  Technologies, Database Systems, and Software Architecture.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-period">Career Goal</span>
+                <h4 class="timeline-title">Full Stack Developer</h4>
+                <p class="timeline-desc">
+                  To become a professional Full Stack Developer and build
+                  scalable, high-quality web applications while continuously
+                  improving software engineering skills.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote Section -->
+      <section id="quote" class="section quote-section">
+        <div class="container quote-content">
+          <div class="quote-icon">”</div>
+          <blockquote class="quote-text">
+            It Seems Impossible Until You Do It!
+          </blockquote>
+          <div class="quote-author">
+            <span class="author-line"></span>
+            <span class="author-name">Muhammad Ahmad</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Me Section -->
+      <section id="contact" class="section contact-section">
+        <div class="container contact-content">
+          <h2 class="section-title">Contact Me</h2>
+          <div class="red-line"></div>
+          <p class="section-subtitle">
+            Have a project in mind or looking for a skilled software engineer?
+            Let's connect on WhatsApp or send a message below.
+          </p>
+
+          <div class="contact-grid">
+            <!-- Contact Details -->
+            <div class="contact-info-pane">
+              <div class="info-card">
+                <div class="info-icon-wrapper">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="info-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="info-label">Email</h4>
+                  <a
+                    href="mailto:muhammadahmad2002007@gmail.com"
+                    class="info-val"
+                    >muhammadahmad2002007@gmail.com</a
+                  >
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon-wrapper">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="info-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="info-label">WhatsApp / Phone</h4>
+                  <a
+                    href="https://wa.me/923161701096"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="info-val"
+                    >0316-1701096</a
+                  >
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon-wrapper">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="info-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="info-label">Location</h4>
+                  <p class="info-val">Islamabad, Pakistan</p>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon-wrapper">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="info-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    ></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="info-label">LinkedIn</h4>
+                  <a
+                    href="https://www.linkedin.com/in/muhammad-ahmad-41239829b/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="info-val"
+                    >linkedin.com/in/muhammad-ahmad</a
+                  >
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon-wrapper">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="info-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="info-label">Status</h4>
+                  <p class="info-val info-status">
+                    <span class="status-dot"></span> Available for Projects
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- WhatsApp Connected Contact Form -->
+            <div class="contact-form-pane">
+              <form id="whatsapp-contact-form" class="contact-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contact-name" class="form-label"
+                      >Your Name</label
+                    >
+                    <input
+                      type="text"
+                      id="contact-name"
+                      class="form-input"
+                      placeholder="e.g. John Doe"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email" class="form-label"
+                      >Your Email</label
+                    >
+                    <input
+                      type="email"
+                      id="contact-email"
+                      class="form-input"
+                      placeholder="e.g. john@example.com"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-subject" class="form-label"
+                    >Subject</label
+                  >
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    class="form-input"
+                    placeholder="Project Inquiry / Opportunity"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message" class="form-label"
+                    >Message</label
+                  >
+                  <textarea
+                    id="contact-message"
+                    class="form-textarea"
+                    rows="5"
+                    placeholder="Describe your project, goals, or questions..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                  <span>Send to WhatsApp</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="btn-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                    ></path>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-content">
+          <p>© 2026 Muhammad Ahmad. All rights reserved.</p>
+          <a href="#hero" class="back-to-top">Back to Top ↑</a>
+        </div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
