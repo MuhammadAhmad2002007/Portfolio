@@ -8,8 +8,9 @@ const FRAME_COUNT = 300;
 const skills = [
   { label: "HTML5", percent: 90, dashoffset: 36.44 },
   { label: "CSS3", percent: 80, dashoffset: 72.88 },
+  { label: "Tailwind CSS", percent: 85, dashoffset: 50.55 },
   { label: "JavaScript", percent: 95, dashoffset: 18.22 },
-  { label: "REACT", percent: 76, dashoffset: 87.46 },
+  { label: "REACT", percent: 85, dashoffset: 50.55 },
 ];
 
 const services = [
@@ -30,6 +31,35 @@ const services = [
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
         <line x1="8" y1="21" x2="16" y2="21"></line>
         <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+    ),
+  },
+  {
+    title: "Backend & API Architecture",
+    desc: "Developing robust server-side APIs, RESTful services, database schemas, authentication workflows, and seamless integrations.",
+    tags: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST APIs",
+      "JWT",
+      "bcrypt",
+      "crypto",
+      "nodemailer",
+    ],
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="service-icon"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
       </svg>
     ),
   },
@@ -73,39 +103,18 @@ const services = [
       </svg>
     ),
   },
-  {
-    title: "Backend & API Architecture",
-    desc: "Developing robust server-side APIs, RESTful services, database schemas, authentication workflows, and seamless integrations.",
-    tags: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="service-icon"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-      </svg>
-    ),
-  },
 ];
 
 const projects = [
   {
-    title: "SH Real Estate",
-    desc: "Responsive Real Estate website built using HTML5, CSS3, JavaScript and REACT with Google Maps embedment and a Contact Form leading directly to their Official WhatsApp Number.",
+    title: "Toothpedia",
+    desc: "JavaScript and REACT based Dental Clinic Website with Google Maps embedment and a Contact Form leading directly to the clinic's WhatsApp.",
     tags: [
-      "HTML5",
-      "CSS3",
       "REACT",
       "JavaScript",
       "Google Maps",
       "WhatsApp Integration",
+      "Booking System",
     ],
   },
   {
@@ -121,11 +130,6 @@ const projects = [
     ],
   },
   {
-    title: "Kehinde Moses Ige",
-    desc: "Academic portfolio website highlighting scholarly works, achievements, and professional profile.",
-    tags: ["REACT", "JavaScript", "Portfolio", "Web Design", "Academic"],
-  },
-  {
     title: "ORA Dental",
     desc: "Complete website & Flutter mobile app featuring Firebase backend, Google Maps integration, and appointment booking with Google Maps embedment and a Contact Form leading directly to the clinic's WhatsApp.",
     tags: [
@@ -139,14 +143,15 @@ const projects = [
     ],
   },
   {
-    title: "Toothpedia",
-    desc: "JavaScript and REACT based Dental Clinic Website with Google Maps embedment and a Contact Form leading directly to the clinic's WhatsApp.",
+    title: "SH Real Estate",
+    desc: "Responsive Real Estate website built using HTML5, CSS3, JavaScript and REACT with Google Maps embedment and a Contact Form leading directly to their Official WhatsApp Number.",
     tags: [
+      "HTML5",
+      "CSS3",
       "REACT",
       "JavaScript",
       "Google Maps",
       "WhatsApp Integration",
-      "Booking System",
     ],
   },
   {
@@ -161,7 +166,14 @@ const projects = [
   },
 ];
 
-const sectionIds = ["hero", "about", "what-i-do", "projects", "resume", "contact"];
+const sectionIds = [
+  "hero",
+  "about",
+  "what-i-do",
+  "projects",
+  "resume",
+  "contact",
+];
 
 export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -230,7 +242,11 @@ export default function Home() {
     const imgWidth = img.naturalWidth;
     const imgHeight = img.naturalHeight;
 
-    let scale: number, renderWidth: number, renderHeight: number, offsetX: number, offsetY: number;
+    let scale: number,
+      renderWidth: number,
+      renderHeight: number,
+      offsetX: number,
+      offsetY: number;
 
     if (window.innerWidth >= 992) {
       scale = (canvasHeight / imgHeight) * 1.05;
@@ -400,7 +416,9 @@ export default function Home() {
 
   const scrollToSection = (targetId: string) => {
     if (targetId && targetId.startsWith("#")) {
-      const targetElement = document.querySelector(targetId) as HTMLElement | null;
+      const targetElement = document.querySelector(
+        targetId,
+      ) as HTMLElement | null;
       if (targetElement) {
         if (lenisRef.current) {
           lenisRef.current.scrollTo(targetElement);
@@ -415,10 +433,18 @@ export default function Home() {
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const name = (form.querySelector("#contact-name") as HTMLInputElement).value.trim();
-    const email = (form.querySelector("#contact-email") as HTMLInputElement).value.trim();
-    const subject = (form.querySelector("#contact-subject") as HTMLInputElement).value.trim();
-    const message = (form.querySelector("#contact-message") as HTMLTextAreaElement).value.trim();
+    const name = (
+      form.querySelector("#contact-name") as HTMLInputElement
+    ).value.trim();
+    const email = (
+      form.querySelector("#contact-email") as HTMLInputElement
+    ).value.trim();
+    const subject = (
+      form.querySelector("#contact-subject") as HTMLInputElement
+    ).value.trim();
+    const message = (
+      form.querySelector("#contact-message") as HTMLTextAreaElement
+    ).value.trim();
 
     const textLines = [
       `*New Message from Portfolio Website*`,
@@ -444,7 +470,9 @@ export default function Home() {
 
     const handleResize = () => resizeCanvas();
     window.addEventListener("resize", handleResize, { passive: true });
-    window.addEventListener("orientationchange", handleResize, { passive: true });
+    window.addEventListener("orientationchange", handleResize, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("resize", handleResize);
@@ -464,9 +492,15 @@ export default function Home() {
       <div ref={loaderRef} id="loader" className="loader">
         <div className="loader-content">
           <div className="loader-bar-bg">
-            <div ref={loaderProgressRef} id="loader-progress" className="loader-bar-fill"></div>
+            <div
+              ref={loaderProgressRef}
+              id="loader-progress"
+              className="loader-bar-fill"
+            ></div>
           </div>
-          <div ref={loaderTextRef} id="loader-text" className="loader-text">0%</div>
+          <div ref={loaderTextRef} id="loader-text" className="loader-text">
+            0%
+          </div>
         </div>
       </div>
 
@@ -479,10 +513,15 @@ export default function Home() {
               style={{ border: "none", background: "none", cursor: "pointer" }}
             >
               <span className="logo-title">— Muhammad Ahmad —</span>
-              <span className="logo-sub">Software Engineer & Web Developer</span>
+              <span className="logo-sub">
+                Software Engineer & Web Developer
+              </span>
             </button>
           </div>
-          <nav ref={navMenuRef as any} className={`nav-menu ${mobileMenuOpen ? "open" : ""}`}>
+          <nav
+            ref={navMenuRef as any}
+            className={`nav-menu ${mobileMenuOpen ? "open" : ""}`}
+          >
             <button
               className="nav-close-btn"
               aria-label="Close Navigation"
@@ -538,7 +577,8 @@ export default function Home() {
             <div className="hero-left">
               <span className="sub-heading">I am Muhammad Ahmad</span>
               <h1 className="main-heading">
-                Software Engineer & Web Developer<span className="cursor">|</span>
+                Software Engineer & Web Developer
+                <span className="cursor">|</span>
               </h1>
 
               <div className="location-grid">
@@ -563,12 +603,13 @@ export default function Home() {
             <div className="red-line"></div>
 
             <p className="about-description">
-              I am a website designer and software engineer from Pakistan, with a
-              strong focus in UI/UX design and modern application development. I
-              love to get new experiences and always learn from my surroundings.
-              I&apos;ve built scalable web and mobile applications with high attention
-              to performance, clean architecture, and seamless user experiences.
-              Looking forward to exciting opportunities and challenges.
+              I am a website designer and software engineer from Pakistan, with
+              a strong focus in UI/UX design and modern application development.
+              I love to get new experiences and always learn from my
+              surroundings. I&apos;ve built scalable web and mobile applications
+              with high attention to performance, clean architecture, and
+              seamless user experiences. Looking forward to exciting
+              opportunities and challenges.
             </p>
 
             <div className="skills-grid">
@@ -612,8 +653,8 @@ export default function Home() {
             <h2 className="section-title">What I Do</h2>
             <div className="red-line"></div>
             <p className="section-subtitle">
-              Delivering high-quality, modern digital solutions tailored to solve
-              complex problems and elevate user experiences.
+              Delivering high-quality, modern digital solutions tailored to
+              solve complex problems and elevate user experiences.
             </p>
 
             <div className="services-grid">
@@ -703,10 +744,26 @@ export default function Home() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <rect
+                      x="2"
+                      y="7"
+                      width="20"
+                      height="14"
+                      rx="2"
+                      ry="2"
+                    ></rect>
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                   </svg>
                   <h3 className="resume-category">Experience</h3>
+                </div>
+
+                <div className="timeline-item">
+                  <span className="timeline-period">August 2026 — Present</span>
+                  <h4 className="timeline-title">MERN Stack Intern</h4>
+                  <span className="timeline-company">Internship</span>
+                  <p className="timeline-desc">
+                    Polished My Frontend and Backend Skills
+                  </p>
                 </div>
 
                 <div className="timeline-item">
@@ -714,7 +771,9 @@ export default function Home() {
                   <h4 className="timeline-title">
                     Freelance Website & Mobile App Developer
                   </h4>
-                  <span className="timeline-company">Freelance / Full-Stack</span>
+                  <span className="timeline-company">
+                    Freelance / Full-Stack
+                  </span>
                   <p className="timeline-desc">
                     Delivered 10+ client projects including websites, Shopify
                     stores, and Flutter apps. Focused on responsive UI,
@@ -729,8 +788,8 @@ export default function Home() {
                     Noor Ahmed E-commerce Solutions
                   </span>
                   <p className="timeline-desc">
-                    Store setup, theme customization, and performance optimization
-                    for e-commerce platforms.
+                    Store setup, theme customization, and performance
+                    optimization for e-commerce platforms.
                   </p>
                 </div>
               </div>
@@ -758,8 +817,7 @@ export default function Home() {
                     Bachelor of Science in Software Engineering
                   </h4>
                   <span className="timeline-company">
-                    Sir Syed CASE Institute of Technology / Islamabad,
-                    Pakistan
+                    Sir Syed CASE Institute of Technology / Islamabad, Pakistan
                   </span>
                   <p className="timeline-desc">
                     Core competencies in Algorithms, Data Structures, Web
@@ -919,6 +977,41 @@ export default function Home() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
+                      <rect
+                        x="2"
+                        y="7"
+                        width="20"
+                        height="14"
+                        rx="2"
+                        ry="2"
+                      ></rect>
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="info-label">Portfolio</h4>
+                    <a
+                      href="https://muhammad-ahmad-portfolio-1096.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="info-val"
+                    >
+                      My Portfolio
+                    </a>
+                  </div>
+                </div>
+
+                <div className="info-card">
+                  <div className="info-icon-wrapper">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="info-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <circle cx="12" cy="12" r="10"></circle>
                       <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
@@ -926,7 +1019,8 @@ export default function Home() {
                   <div>
                     <h4 className="info-label">Status</h4>
                     <p className="info-val info-status">
-                      <span className="status-dot"></span> Available for Projects
+                      <span className="status-dot"></span> Available for
+                      Projects
                     </p>
                   </div>
                 </div>
@@ -947,7 +1041,7 @@ export default function Home() {
                         type="text"
                         id="contact-name"
                         className="form-input"
-                        placeholder="e.g. John Doe"
+                        placeholder="Enter your Name"
                         required
                       />
                     </div>
@@ -959,7 +1053,7 @@ export default function Home() {
                         type="email"
                         id="contact-email"
                         className="form-input"
-                        placeholder="e.g. john@example.com"
+                        placeholder="Enter your E-mail"
                         required
                       />
                     </div>
@@ -973,7 +1067,7 @@ export default function Home() {
                       type="text"
                       id="contact-subject"
                       className="form-input"
-                      placeholder="Project Inquiry / Opportunity"
+                      placeholder="Enter Subject"
                       required
                     />
                   </div>
@@ -1014,7 +1108,10 @@ export default function Home() {
         <footer className="footer">
           <div className="container footer-content">
             <p>© 2026 Muhammad Ahmad. All rights reserved.</p>
-            <button onClick={() => scrollToSection("#hero")} className="back-to-top">
+            <button
+              onClick={() => scrollToSection("#hero")}
+              className="back-to-top"
+            >
               Back to Top ↑
             </button>
           </div>
